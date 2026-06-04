@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ucmp.dev/schema/0.1/session-frontmatter",
+  "title": "UCMP 0.1 Session Frontmatter",
+  "description": "YAML frontmatter schema for .contextforge/session.md",
+  "type": "object",
+  "required": [
+    "ucmp_version",
+    "session_id",
+    "started",
+    "last_updated",
+    "active_tool",
+    "prior_tool",
+    "prior_session",
+    "device",
+    "user",
+    "branch",
+    "commit_at_start"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "ucmp_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semver version of the UCMP spec this session conforms to"
+    },
+    "session_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Stable UUID v4 — never changes for the lifetime of a session"
+    },
+    "started": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp when this session was first created"
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp — updated on every write"
+    },
+    "active_tool": {
+      "$ref": "#/$defs/ToolName",
+      "description": "Canonical name of the tool currently owning this session"
+    },
+    "prior_tool": {
+      "oneOf": [
+        { "$ref": "#/$defs/ToolName" },
+        { "type": "null" }
+      ],
+      "description": "Tool that owned the previous session; null if this is the first session"
+    },
+    "prior_session": {
+      "oneOf": [
+        { "type": "string", "format": "uuid" },
+        { "type": "null" }
+      ],
+      "description": "session_id of the immediately prior session; null if none"
+    },
+    "device": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Hostname of the machine running the current session"
+    },
+    "user": {
+      "type": "string",
+      "description": "git config user.email of the current user"
+    },
+    "branch": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Current git branch name"
+    },
+    "commit_at_start": {
+      "type": "string",
+      "description": "Short SHA of HEAD when this session was created"
+    }
+  },
+  "$defs": {
+    "ToolName": {
+      "type": "string",
+      "enum": [
+        "github-copilot",
+        "claude-code",
+        "cursor",
+        "cline",
+        "continue",
+        "jetbrains-ai",
+        "unknown"
+      ],
+      "description": "Canonical UCMP 0.1 tool name"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "ucmp-spec",
+  "version": "0.1.0",
+  "description": "Universal Context Memory Protocol — formal specification and JSON schemas",
+  "license": "MIT",
+  "type": "module",
+  "main": "./schema/index.js",
+  "exports": {
+    ".": "./schema/index.js",
+    "./schema/session-frontmatter": "./schema/session-frontmatter.schema.json",
+    "./schema/config": "./schema/config.schema.json"
+  },
+  "files": [
+    "UCMP-0.1.md",
+    "schema/"
+  ],
+  "keywords": ["ucmp", "context", "ai", "protocol", "spec"],
+  "homepage": "https://ucmp.dev/spec/0.1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/contextforge/contextforge",
+    "directory": "packages/spec"
+  }
+}

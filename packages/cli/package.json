@@ -1,0 +1,33 @@
+{
+  "name": "@contextforge/cli",
+  "version": "0.1.0",
+  "description": "contextforge CLI — init, sync, status, session, handoff, ask",
+  "type": "module",
+  "bin": {
+    "contextforge": "./dist/cli.js",
+    "cf": "./dist/cli.js"
+  },
+  "main": "./dist/cli.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsc -p tsconfig.json --watch"
+  },
+  "dependencies": {
+    "@contextforge/parser": "workspace:*",
+    "@contextforge/daemon": "workspace:*",
+    "@contextforge/adapters": "workspace:*",
+    "commander": "^12.0.0",
+    "chalk": "^5.3.0",
+    "ora": "^8.0.0",
+    "inquirer": "^10.0.0",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "vitest": "^2.0.0",
+    "@types/node": "^22.0.0",
+    "@types/uuid": "^10.0.0",
+    "typescript": "^5.5.0"
+  }
+}

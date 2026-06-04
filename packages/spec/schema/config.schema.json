@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ucmp.dev/schema/0.1/config",
+  "title": "UCMP 0.1 config.json",
+  "description": "Schema for .contextforge/config.json",
+  "type": "object",
+  "required": ["ucmp_version", "repo_id", "daemon", "adapters", "sync", "privacy", "telemetry"],
+  "additionalProperties": false,
+  "properties": {
+    "ucmp_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "repo_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Stable repository identifier — MUST match CONTEXT.md repo_id"
+    },
+    "daemon": {
+      "type": "object",
+      "required": ["debounce_ms", "session_truncate_days", "handoff_summary"],
+      "additionalProperties": false,
+      "properties": {
+        "debounce_ms": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 10000,
+          "description": "File-watch debounce in milliseconds"
+        },
+        "session_truncate_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30,
+          "description": "Archive decisions older than this many days"
+        },
+        "handoff_summary": {
+          "type": "boolean",
+          "description": "Auto-generate Handoff Summary at session end"
+        }
+      }
+    },
+    "adapters": {
+      "type": "object",
+      "description": "Map of tool name to adapter config",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["enabled"],
+        "additionalProperties": false,
+        "properties": {
+          "enabled": { "type": "boolean" },
+          "config_path": { "type": "string", "description": "Override default rules file path" }
+        }
+      }
+    },
+    "sync": {
+      "type": "object",
+      "required": ["mode", "auto_commit", "prompt_on_idle"],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["git"],
+          "description": "Sync mode — only 'git' is defined in UCMP 0.1"
+        },
+        "auto_commit": {
+          "type": "boolean",
+          "description": "Automatically git-commit session.md at handoff"
+        },
+        "prompt_on_idle": {
+          "type": "boolean",
+          "description": "Prompt to write handoff summary after idle period"
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "required": ["redact_secrets", "exclude_paths"],
+      "additionalProperties": false,
+      "properties": {
+        "redact_secrets": {
+          "type": "boolean",
+          "description": "Redact file paths matching exclude_paths from all UCMP files"
+        },
+        "exclude_paths": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Glob patterns for paths to exclude from Files Touched and Tool Trace"
+        }
+      }
+    },
+    "telemetry": {
+      "type": "object",
+      "required": ["opt_in"],
+      "additionalProperties": false,
+      "properties": {
+        "opt_in": {
+          "type": "boolean",
+          "description": "MUST be false by default. User must explicitly opt in."
+        },
+        "endpoint": {
+          "type": "string",
+          "format": "uri",
+          "description": "Custom telemetry endpoint (optional)"
+        }
+      }
+    }
+  }
+}

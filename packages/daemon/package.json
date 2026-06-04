@@ -1,0 +1,30 @@
+{
+  "name": "@contextforge/daemon",
+  "version": "0.1.0",
+  "description": "ContextForge daemon — FS watcher, session writer, tool detection",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsc -p tsconfig.json --watch"
+  },
+  "dependencies": {
+    "@contextforge/parser": "workspace:*",
+    "chokidar": "^4.0.0",
+    "ps-list": "^8.1.1"
+  },
+  "devDependencies": {
+    "vitest": "^2.0.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0"
+  }
+}
